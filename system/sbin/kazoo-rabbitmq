@@ -8,11 +8,6 @@ RETVAL=1
 USER=${RABBITMQ_USER-rabbitmq}
 BIN_FILE=${RABBITMQ_BIN:-/usr/lib/rabbitmq/bin/rabbitmq-server}
 PID_FILE=${RABBITMQ_PID:-/var/run/rabbitmq/kazoo-rabbitmq.pid}
-CFG_FILE=${RABBITMQ_ENV:-/etc/kazoo/rabbitmq/rabbitmq-env.conf}
-
-while read LINE; do
-	export RABBITMQ_$LINE
-done < ${CFG_FILE}
 
 if [ -f /etc/sysconfig/rabbitmq ]; then
         . /etc/sysconfig/rabbitmq
@@ -20,7 +15,6 @@ fi
 
 export HOME=${RABBITMQ_HOME-/var/lib/rabbitmq}
 export RABBITMQ_CONFIG_FILE=/etc/kazoo/rabbitmq/rabbitmq
-export RABBITMQ_ENABLED_PLUGINS_FILE=/etc/kazoo/rabbitmq/enabled_plugins
 export RABBITMQ_NODENAME=kazoo-rabbitmq
 
 prepare() {
